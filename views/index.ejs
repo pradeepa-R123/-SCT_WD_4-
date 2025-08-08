@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ToDo App</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>MY TODO LIST</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter task..." required>
+        <input type="datetime-local" name="dueDate">
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        <% tasks.forEach(task => { %>
+            <li>
+                <form action="/update/<%= task._id %>" method="POST">
+                    <input type="text" name="task" value="<%= task.name %>">
+                    <input type="datetime-local" name="dueDate" value="<%= task.dueDate.toISOString().slice(0,16) %>">
+                    <button type="submit">Edit</button>
+                </form>
+
+                <form action="/delete/<%= task._id %>" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+
+                <form action="/toggle/<%= task._id %>" method="POST">
+                    <button type="submit"><%= task.completed ? "Undo" : "Mark Done" %></button>
+                </form>
+
+                <span><%= task.completed ? "✅ Completed" : "" %></span>
+            </li>
+        <% }) %>
+    </ul>
+</body>
+</html>
